@@ -1,0 +1,61 @@
+slug = "user-manual"
+title_zh = "使用手册"
+title_en = "User Manual"
+summary_zh = "面向Aegyce OS日常使用者，涵盖需求处理流程、全部28条斜杠命令、命令行模式、按影响确认的安全边界与跨机协作。"
+summary_en = "For everyday Aegyce OS users: requirement lifecycle, all 28 verified slash commands, shell mode, impact-based approvals, and cross-host peers."
+visibility = "public"
+
+[[chapters]]
+slug = "lifecycle"
+num = "01"
+order = 10
+title_zh = "快速开始与需求流程"
+title_en = "Quick Start & Requirement Lifecycle"
+summary_zh = "用自然语言提出需求，了解从受理、规划、并行执行到验收交付的四个阶段与三条通道。"
+summary_en = "Describe your goal in plain language and follow the four lifecycle phases and three adaptive lanes."
+zh = "zh/01-lifecycle.md"
+en = "en/01-lifecycle.md"
+
+[[chapters]]
+slug = "commands"
+num = "02"
+order = 20
+title_zh = "斜杠命令全览（28条）"
+title_en = "Slash Commands Reference (28)"
+summary_zh = "按工作流、视图管理与终端系统分组列出Aegyce OS 1.0全部28条斜杠命令。"
+summary_en = "All 28 verified Aegyce OS 1.0 slash commands grouped by workflow, management, and system."
+zh = "zh/02-commands.md"
+en = "en/02-commands.md"
+
+[[chapters]]
+slug = "shell"
+num = "03"
+order = 30
+title_zh = "命令行模式与快捷键"
+title_en = "Shell Mode & Keyboard Shortcuts"
+summary_zh = "使用/shell进入多标签分屏终端，掌握常用快捷键、鼠标模式与深浅主题切换。"
+summary_en = "Use /shell for multi-tab split terminals, keyboard shortcuts, mouse mode, and Ink/Paper themes."
+zh = "zh/03-shell.md"
+en = "en/03-shell.md"
+
+[[chapters]]
+slug = "approvals"
+num = "04"
+order = 40
+title_zh = "审批边界与本地安全"
+title_en = "Approval Boundaries & Local Security"
+summary_zh = "了解按影响分级确认、默认只读沙箱与账号级隔离保护机制。"
+summary_en = "Understand impact-based confirmations, default read-only sandboxes, and per-account isolation."
+zh = "zh/04-approvals.md"
+en = "en/04-approvals.md"
+
+[[chapters]]
+slug = "peers"
+num = "05"
+order = 50
+title_zh = "跨机协作与通用智能体分工"
+title_en = "Cross-Host Peers & General Agent Roles"
+summary_zh = "通过/peers配对可信主机，了解Aesy与Aeco两位内置通用智能体的职责划分。"
+summary_en = "Pair trusted peer hosts with /peers and understand how Aesy and Aeco divide responsibilities."
+zh = "zh/05-peers.md"
+en = "en/05-peers.md"
