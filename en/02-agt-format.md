@@ -65,7 +65,7 @@ version = "1.0"
 display_name = "My Agent"
 summary = "Focused diagnostic and automation agent."
 icon = "assets/icon.svg"
-kind = "domain"                     # general | collaboration | domain
+kind = "domain"                     # Developer submissions must be "domain"; general/collaboration are official built-ins only
 knowledge = "knowledge/index.toml"
 memory = "memory/schema.toml"
 skills = ["starter"]
@@ -94,6 +94,7 @@ version = "3.12"                    # Managed minors: 3.11 | 3.12 (default) | 3.
 capabilities = ["knowledge.read", "memory.read"]
 ```
 
+- **Developer agents must be domain experts (`kind = "domain"`)**: Every developer-submitted Marketplace archive must genuinely declare `kind = "domain"` in `agent.toml` (parsed verbatim from the archive and never rewritten at ingest). `general` (Aesy) and `collaboration` (Aeco) are reserved exclusively for official built-in system agents and are rejected during developer submission, automated precheck, and review.
 - **Strict two-part version (`X.Y`)**: `version` must use two-part `X.Y` syntax (e.g. `1.0`, with optional `-prerelease`/`+build` suffixes). Three-part versions such as `1.0.0` are rejected outright with no compatibility fallback.
 - **Managed Python minor & shebang policy**: Aegyce OS 1.0 ships managed Python `3.11`, `3.12` (recommended default), `3.13`, and `3.14`. Every `.py` script inside `.agt` must either **omit `#!`** (invoked via the managed interpreter with `-I`) or declare an explicit minor-version shebang matching `[runtime.python].version` (such as `#!/usr/bin/env python3.12`). Bare `#!/usr/bin/env python` or `#!/usr/bin/env python3` is rejected during `pack` and `verify`.
 
