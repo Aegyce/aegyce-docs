@@ -9,17 +9,25 @@ order: 30
 Because an `.agt` archive contains standard ZIP entries with plain-text TOML, Markdown, and Python files, any Linux or macOS workstation can install, verify, and unpack certified bundles for reuse in other AI tools:
 
 ```bash
-# Search, install, list, and remove certified agents (auto-verifies SHA-256 & trust chain)
+# Search, install, list, and remove certified agents by agent_uid (auto-verifies SHA-256 & trust chain)
 agt search
-agt install aesy
+agt install e217771542f685d3
 agt list
-agt remove aesy
+agt remove e217771542f685d3
 
 # Or manually verify, inspect, and unpack a downloaded .agt archive
 agt verify --trust-dir ./trust aesy-1.0.agt
 agt inspect aesy-1.0.agt
 agt unpack aesy-1.0.agt --output ./aesy-bundle
 ```
+
+## Three Agent Identifiers Explained
+
+| Identifier | Meaning & Uniqueness | Commands & Scope |
+| :--- | :--- | :--- |
+| **`agent_uid`** | **Globally unique primary key**: first 16 lowercase hex chars of SHA-256 over the normalized GitHub repository URL (`source_repository` takes precedence when set; e.g., `e217771542f685d3` for Aesy) | Used by `agt search`, `agt install <agent_uid>`, `agt remove <agent_uid>`, and `/agents inspect <agent_uid>` in Aegyce OS for catalog-backed installed entries |
+| **`package_slug`** | Package identifier declared inside `.agt` (`agent.toml` / `descriptor.pb`); **not globally unique**—different GitHub repositories may share the same display name or `package_slug` | When search or install encounters an ambiguous name/slug, `agt` never picks silently; specify `agent_uid` with `OWNER/REPO` instead |
+| **Account-visible runtime `agent_id`** | Runtime agent identifier exposed in Aegyce OS according to the signed-in account's authorization view | `/agents model` remains strictly restricted to agents the current account is authorized to use; unauthorized or ambiguous targets are never disclosed |
 
 Once unpacked, map the contents to your host AI tool:
 

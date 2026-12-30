@@ -9,17 +9,25 @@ order: 30
 因为`.agt`内部由标准ZIP与纯文本TOML、Markdown、Python脚本构成，任何Linux或macOS开发机都可以直接安装、离线验签并解包官方认证智能体：
 
 ```bash
-# 一键检索、安装与管理市场智能体（自动离线校验SHA-256与官方信任链）
+# 一键按agent_uid检索、安装与管理市场智能体（自动离线校验SHA-256与官方信任链）
 agt search
-agt install aesy
+agt install e217771542f685d3
 agt list
-agt remove aesy
+agt remove e217771542f685d3
 
 # 或对已下载的.agt文件手动验签、查看并解包
 agt verify --trust-dir ./trust aesy-1.0.agt
 agt inspect aesy-1.0.agt
 agt unpack aesy-1.0.agt --output ./aesy-bundle
 ```
+
+## 区分三类智能体标识
+
+| 标识 | 含义与唯一性 | 适用命令与边界 |
+| :--- | :--- | :--- |
+| **`agent_uid`** | 市场对归一化GitHub仓库URL（含`source_repository`优先规则）取SHA-256前16位小写hex生成的**全局唯一主键**（如Aesy为`e217771542f685d3`） | 用于`agt search`、`agt install <agent_uid>`、`agt remove <agent_uid>`，以及Aegyce OS终端对带可信目录身份的已装条目执行`/agents inspect <agent_uid>` |
+| **`package_slug`** | `.agt`归档内`agent.toml`/`descriptor.pb`声明的包标识，**非全局唯一**（允许不同GitHub仓库重名或同slug并存） | 搜索与安装遇到同名或同slug歧义时严禁静默任选，须结合`OWNER/REPO`改用`agent_uid`精确定位 |
+| **账号可见的运行时`agent_id`** | Aegyce OS运行时按当前登录账号授权视图呈现的智能体标识 | `/agents model`仍严格仅限当前账号有权使用的条目，未授权或存在歧义的目标一律不透出 |
 
 解包后可按需复用各个模块：
 

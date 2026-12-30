@@ -30,16 +30,17 @@ sha256sum my-agent-1.0.agt > my-agent-1.0.agt.sha256
 - **中文简介**（必填）以及可选英文简介、展示名称与标签；
 - **超大型安装包原因说明**（仅归档大于`0.5GiB`时必填）。
 
-提交后，平台会以恒定内存流式拉取`.agt`归档，自动提取`agent_id`、两位版本号、发布者命名空间、Python版本、精确体积与`SHA-256`，并执行自动化安全预检。
+提交前请先在[个人资料页（`/profile`）](https://console.aegyce.com/profile)绑定个人GitHub账号（仅允许发布本人GitHub名下的公开开源仓库）。提交后，平台会实时核验仓库公开状态与归属，并以恒定内存流式拉取`.agt`归档，按归一化GitHub仓库地址计算确定性哈希主键`agent_uid`（SHA-256前16位小写hex，全局唯一），自动提取包内非唯一标识`package_slug`、两位版本号、发布者命名空间、Python版本、精确体积与`SHA-256`，并执行自动化安全预检。
 
 ## 4. 管理员审核、官方签发与上线
 
-管理员核验预检结果、权限声明与内容合规性并批准后，由官方受保护签名环境签发正式签名包并同步发布至[**Aegyce能力市场（`https://marketplace.aegyce.com`）**](https://marketplace.aegyce.com)与`catalog.json`。上架后，用户可通过`agt install`或Aegyce OS终端的`/agents`自动离线验签安装。
+管理员核验预检结果、权限声明与内容合规性并批准后，由官方受保护签名环境签发正式签名包并同步发布至[**Aegyce能力市场（`https://marketplace.aegyce.com`）**](https://marketplace.aegyce.com)与`catalog.json`。上架后，用户可通过`agt install <agent_uid>`或Aegyce OS终端的`/agents`自动离线验签安装；对带可信目录身份的已装条目可执行`/agents inspect <agent_uid>`，而`/agents model`仍严格限定为当前登录账号授权视图下的运行时`agent_id`（未授权或歧义目标一律不透出）。
 
 > 未上架或本地调试阶段的`.agt`包同样可直接导入Aegyce OS测试，系统会明确提示未认证并由本机管理员确认后准入。
 
-## 版本更新与下架管理
+## 标识规则、版本更新与下架管理
 
-- **同仓库更新**：同一开发者从**同一代码仓库**提交新版本时，审核通过后自动复用原有智能体上架记录（此前已下架的记录也可借此恢复上架）。
-- **更换代码仓库**：如果智能体迁移到了新的代码仓库，不能复用原记录，须修改包内`agent_id`作为新智能体重新提交上架。
+- **区分`agent_uid`、`package_slug`与运行时`agent_id`**：`agent_uid`由归一化GitHub仓库URL的SHA-256前16位小写hex确定生成，是市场、`agt search`/`install`/`remove`与`/agents inspect <agent_uid>`的全局唯一主键；`package_slug`源自`.agt`内`agent.toml`/`descriptor.pb`，允许不同仓库重名或同slug并存（遇歧义时不静默任选）；Aegyce OS内按账号授权呈现的运行时`agent_id`用于本账号可见条目与`/agents model`授权边界。
+- **同仓库更新**：从**同一GitHub开源仓库**提交新版本时，确定性仓库哈希主键`agent_uid`不变，审核通过后自动复用更新原有上架记录（保留排序与历史，此前已下架的记录也可借此恢复上架）。
+- **不同仓库独立上架**：不同GitHub仓库自动对应不同`agent_uid`并独立上架，无需修改包内`package_slug`，完全允许不同智能体展示名或`package_slug`重名，也不限制`.agt`安装包文件名。
 - **随时申请下架**：在开发者中心「我发布的智能体」列表中可随时发起下架申请；管理员确认后，智能体将转为隐藏状态并从公开市场和`catalog.json`移除，同时保留历史记录。
