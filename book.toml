@@ -1,0 +1,61 @@
+slug = "dev-manual"
+title_zh = "开发手册"
+title_en = "Developer Manual"
+summary_zh = "面向智能体开发者与维护者，涵盖零证书.agt打包、.agt封装格式与内部结构、跨AI工具复用、多仓库工作区同步，以及通过开发者中心提交上架的完整流程。"
+summary_en = "For agent developers and maintainers: zero-cert .agt packaging, .agt package format & internal structure, cross-tool reuse, multi-repo workspaces, and publishing via Developer Center."
+visibility = "public"
+
+[[chapters]]
+slug = "agt-pack"
+num = "01"
+order = 10
+title_zh = "编写与打包.agt智能体"
+title_en = "Authoring & Packaging .agt Agents"
+summary_zh = "无需自备证书，使用agt命令行工具完成初始化、打包与离线完整性校验。"
+summary_en = "Initialize, pack, and verify .agt agent bundles locally without managing certificates."
+zh = "zh/01-agt-pack.md"
+en = "en/01-agt-pack.md"
+
+[[chapters]]
+slug = "agt-format"
+num = "02"
+order = 20
+title_zh = ".agt封装格式与内部结构"
+title_en = ".agt Package Format & Internal Structure"
+summary_zh = "全面解析.agt确定性ZIP64目录结构、agent.toml清单规范、META-INF校验模型与流式安全护栏。"
+summary_en = "Complete guide to .agt deterministic ZIP64 layout, agent.toml schema, META-INF integrity model, and streaming safety guards."
+zh = "zh/02-agt-format.md"
+en = "en/02-agt-format.md"
+
+[[chapters]]
+slug = "interop"
+num = "03"
+order = 30
+title_zh = "跨AI工具复用.agt"
+title_en = "Reusing .agt Across AI Tools"
+summary_zh = "在独立Linux/macOS开发机上安装、校验并解包.agt文件，将技能和Python 3.12工具复用到其他AI工具。"
+summary_en = "Install, verify, and unpack .agt archives on Linux or macOS to reuse skills and Python 3.12 tools anywhere."
+zh = "zh/03-interop.md"
+en = "en/03-interop.md"
+
+[[chapters]]
+slug = "manifest"
+num = "04"
+order = 40
+title_zh = "拉取多仓库工作区"
+title_en = "Syncing Multi-Repo Workspace"
+summary_zh = "使用repo工具同步Aegyce/manifest，一次性拉取公开工具链、市场目录与参考智能体仓库。"
+summary_en = "Sync Aegyce/manifest with repo to check out public tools, marketplace metadata, and reference agents together."
+zh = "zh/04-manifest.md"
+en = "en/04-manifest.md"
+
+[[chapters]]
+slug = "publish"
+num = "05"
+order = 50
+title_zh = "提交上架与发布管理"
+title_en = "Publishing & Release Management"
+summary_zh = "从本地打包、发布GitHub Release到在开发者中心提交审核上架，以及版本更新与申请下架说明。"
+summary_en = "End-to-end publishing flow from local agt packaging and GitHub Releases to Developer Center review, updates, and delisting."
+zh = "zh/05-publish.md"
+en = "en/05-publish.md"
