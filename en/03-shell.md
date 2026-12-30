@@ -1,22 +1,36 @@
 ---
-title: "Shell Mode & Keyboard Shortcuts"
-summary: "Use /shell for multi-tab split terminals, keyboard shortcuts, mouse mode, and Ink/Paper themes."
+title: "Terminal Tabs, Panes and Shortcuts"
+summary: "Switch tabs, open panes in the same directory and return to the conversation locally or over SSH."
 slug: "shell"
 num: "03"
 order: 30
 ---
 
-Any signed-in user can enter `/shell` for a multi-tab, split-pane terminal and press `Alt+Tab` to jump right back to the Aegyce conversation view. Local consoles and SSH sessions share the same interface and shortcuts.
+Enter `/shell` in Aegyce. The top bar shows your tabs. The focused pane receives keyboard input. Click a tab or pane to change focus. Each tab keeps its own pane layout.
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Alt+Tab` | Switch between the Aegyce conversation view and shell mode |
-| `Ctrl+Alt+T` | Open a new terminal tab in shell mode |
-| `Alt+?` | Open contextual keyboard help |
-| `/` | Open the slash command palette |
-| `Y / N` | Approve or cancel inside an authorization prompt |
+## Try a split
 
-## Themes & Mouse Mode
+Press `Ctrl+Alt+T` for a new tab, then `Alt+-` to open a pane below it in the same directory. Press `Alt+↑` to return to the upper pane. Switch to the first tab with `Alt+1`, then back to the new tab. Its layout and focused pane are preserved.
 
-- Run `/theme ink` or `/theme paper` to switch between Ink (dark) and Paper (light) themes per account.
-- Run `/mouse off` whenever you want native terminal text selection, then `/mouse on` to restore pointer clicks.
+If your SSH client or host intercepts a shortcut, press and release `Ctrl+B`, then press the key in the last column. For example, press `Ctrl+B` and then `2` to switch to the second tab.
+
+| Action | Direct shortcut | After `Ctrl+B` |
+| --- | --- | --- |
+| Switch to a numbered tab | `Alt+1` through `Alt+9` | `1` through `9` |
+| Open the list, select with arrows and press `Enter` | `Alt+W` | `w` |
+| Open a tab | `Ctrl+Alt+T` | `c` |
+| Split right | `Alt+\` | `%` |
+| Split down | `Alt+-` | `"` |
+| Move to a neighboring pane | `Alt+Arrow` | Arrow |
+| Focus the next pane | `Alt+O` | `o` |
+| Zoom or restore a pane | `Alt+Z` | `z` |
+| Open help | `Alt+?` | `?` |
+| Return to Aegyce and keep the terminal open | `Alt+Tab` | `d` |
+
+## Return or close
+
+Enter `/shell` in the conversation to resume your tabs. In a shell, type `exit` to close it. Closing the last pane in a tab closes that tab.
+
+When you connect to the same terminal locally and over SSH with one account, both connections share tabs, panes and focus. Check the active tab and pane before typing. Different accounts have separate terminals.
+
+Back in Aegyce, use `/theme ink` or `/theme paper` to choose a dark or light theme. To select text with your terminal client, use `/mouse off`. Restore mouse interaction with `/mouse on`.

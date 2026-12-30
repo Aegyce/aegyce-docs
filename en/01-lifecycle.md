@@ -1,16 +1,24 @@
 ---
-title: "Quick Start & Requirement Lifecycle"
-summary: "Describe your goal in plain language and follow the four lifecycle phases and three adaptive lanes."
+title: "Quick Start and Request Workflow"
+summary: "Write a request, edit multiline text and review the result."
 slug: "lifecycle"
 num: "01"
 order: 10
 ---
 
-Open the Aegyce OS terminal and describe your goal, constraints, and expected deliverables in plain language. Aegyce automatically selects the **Direct**, **FastAgent**, or **Orchestrated** lane and drives execution through four phases via five isolated requirement-layer Roles:
+On the overview, describe your goal, the material to use and the result you need. Try “We received 240 support tickets this week and closed 204. Calculate how many remain open and write a short weekly update.” Press `Enter` to send it.
 
-1. **Intake & Routing**: `#1 Communication` accepts the requirement and opens an isolated context.
-2. **On-Demand Planning & Authorization**: `#2 Planning` breaks complex work into bounded steps while `#3 Authorization` checks read-only scopes, write boundaries, and confirmation policies before tool execution.
-3. **Isolated Parallel Execution**: `#4 CoordinationMonitor` dispatches tasks to agents inside isolated workspaces and tracks artifact lineage end to end.
-4. **Layered Acceptance & Delivery**: `#5 ValidationAcceptance` verifies deliverables and digests before `#1 Communication` presents the final summary or exports a GB/T 9704—2012 formal document or PDF report.
+## Edit a request
 
-> Plain requirement input also supports inline completion: press `Tab` when a ghost suggestion is visible to accept it; unaccepted suggestions are never submitted or executed, and `Tab` keeps its normal focus navigation when no suggestion is shown.
+Long lines wrap automatically. Use `Alt+Enter` to insert a line break. When the input offers an expand action, press `F6` to expand or collapse the editor. Drag across lines to select text, then press `Backspace` to delete it or type to replace it. Both the editor and the conversation support Markdown.
+
+Press `Tab` to accept a faint suggestion, or keep typing your own text. Only accepted text goes into the request. When the input is empty, `Tab` moves focus.
+
+## Follow the work
+
+1. **Intake**. Each request has its own conversation. Simple questions can receive a direct answer there.
+2. **Planning**. When the work needs tools or several steps, the system can split it up and select available agents.
+3. **Execution**. Check progress with `/reqs`. If a step needs your approval, inspect the proposed action with `/approvals`.
+4. **Review**. Read the result in the conversation. When a document needs signing, use `/review` to review the draft. Open the signed document with `/docs current` in the same request.
+
+You can also schedule work in plain language. Try “Summarize my pending requests every Monday at 9 am.” Confirm the time and the task, then check the schedule in `/schedules`.

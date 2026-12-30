@@ -1,14 +1,19 @@
 ---
-title: "Approval Boundaries & Local Security"
-summary: "Understand impact-based confirmations, default read-only sandboxes, and per-account isolation."
+title: "Approvals and Account Access"
+summary: "Distinguish personal preferences from system changes and check the scope of a pending approval."
 slug: "approvals"
 num: "04"
 order: 40
 ---
 
-Aegyce OS gates confirmations by real impact rather than interrupting routine work: read-only checks, personal settings, everyday Wi-Fi connections, and pairing or reconnecting Bluetooth mice, keyboards, and headsets run smoothly without unnecessary prompts. Writes outside the workspace, global proxy changes, system credentials, uncertified package imports, and reboot/shutdown actions pass through `#3 Authorization` and require explicit confirmation via `/approvals` or the quick approval overlay.
+Open `/approvals` from the overview or a conversation to check the request, the proposed action and the resources it affects. Approve it when the scope matches your intent. If it does not, decline or return to the conversation to clarify.
 
-- **Per-Account Isolation**: Each user authenticates independently with isolated requirements, model preferences, schedules, and workspace data.
-- **Read-Only by Default & Local Data Protection**: Analysis runs in least-privilege sandboxes, and sensitive local identifiers are masked before any outbound model call.
+## Everyday settings
 
-> Every confirmation prompt explains the exact action and affected resources in plain language.
+Use `/settings` to connect to Wi-Fi or pair a Bluetooth mouse, keyboard or headset. Personal preferences belong to your account. Manage providers and models in `/models` and choose a model for an available agent in `/agents`.
+
+## System actions
+
+Changes to system credentials and installation of uncertified packages may require additional authorization. Follow the prompt to confirm with an authorized account. Restarting or shutting down the system requires administrator access.
+
+Use `/lock` to lock this session when you step away. On a shared device, use `/logout` when you finish.
