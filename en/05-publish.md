@@ -10,7 +10,7 @@ Publishing an agent to Aegyce Marketplace requires **zero local certificate mana
 
 ## 1. Build & Verify Locally
 
-Pack and verify your archive with `agt`. Ensure `agent.toml` inside the archive genuinely declares `kind = "domain"` (domain expert)—`general` (Aesy) and `collaboration` (Aeco) are reserved exclusively for official built-in system agents, the platform never rewrites `kind` at ingest, and non-`domain` developer packages are rejected during submission, precheck, and review. If the archive exceeds `0.5 GiB` (`512 MiB`), prepare a clear explanation of the large assets (and optionally set `large_package_reason` in `agent.toml`):
+Pack and verify your archive with `agt` (developer submissions are domain experts and keep the default `kind = "domain"` in `agent.toml`; `Aesy` and `Aeco` are built-in). If the archive exceeds `0.5 GiB` (`512 MiB`), prepare a clear explanation of the large assets (and optionally set `large_package_reason` in `agent.toml`):
 
 ```bash
 agt pack ./my-agent --output my-agent-1.0.agt
@@ -30,11 +30,11 @@ Bind your personal GitHub account in [Profile (`/profile`)](https://console.aegy
 - **Concise summary** (plus optional display name and tags);
 - **Large Package Reason** (required only when the archive exceeds `0.5 GiB`).
 
-The Developer Center submission form has **no agent kind/type selector**—developer-submitted agents are uniformly **domain experts (`domain`)**, while `general` (Aesy) and `collaboration` (Aeco) are reserved exclusively for official built-in system agents. After submission, the platform verifies public repository ownership against your bound GitHub account, derives a deterministic repository-hash primary key (`agent_uid`: first 16 lowercase hex chars of SHA-256 over the normalized GitHub repository URL), streams your `.agt` archive in constant RAM, extracts the non-unique archive `package_slug`, two-part version, namespace, Python runtime, exact byte size, and `SHA-256`, and runs automated security prechecks—verifying that `agent.toml` and `descriptor.pb` genuinely declare `kind = "domain"` (never rewritten at ingest; non-`domain` developer submissions are rejected at submission, precheck, and review).
+The platform verifies public repository ownership against your bound GitHub account, derives a deterministic repository-hash primary key (`agent_uid`: first 16 lowercase hex chars of SHA-256 over the normalized GitHub repository URL), streams your `.agt` archive in constant RAM, extracts the non-unique archive `package_slug`, two-part version, namespace, Python runtime, exact byte size, and `SHA-256`, and runs automated security prechecks (including validating `kind = "domain"` in `agent.toml` and `descriptor.pb`).
 
 ## 4. Review, Official Signing & Publication
 
-Once a maintainer reviews your submission and approves it, the protected official signing environment signs the verified package and publishes it live to [**Aegyce Marketplace (`https://marketplace.aegyce.com`)**](https://marketplace.aegyce.com) and `catalog.json`. Users can then install it with automatic offline verification via `agt install <agent_uid>` or `/agents` in Aegyce OS; catalog-backed installed entries can be inspected via `/agents inspect <agent_uid>`, while `/agents model` remains restricted to account-authorized runtime `agent_id` entries (unauthorized or ambiguous targets are never disclosed). Because all developer-published agents are domain experts (`domain`), neither the Marketplace nor Developer Center provides an agent kind filter—filtering uses keywords, tags, and source/status only, while official built-ins (`Aesy` `general` and `Aeco` `collaboration`) continue displaying their system roles.
+Once a maintainer reviews your submission and approves it, the protected official signing environment signs the verified package and publishes it live to [**Aegyce Marketplace (`https://marketplace.aegyce.com`)**](https://marketplace.aegyce.com) and `catalog.json`. Users can then install it with automatic offline verification via `agt install <agent_uid>` or `/agents` in Aegyce OS; catalog-backed installed entries can be inspected via `/agents inspect <agent_uid>`, while `/agents model` remains restricted to account-authorized runtime `agent_id` entries (unauthorized or ambiguous targets are never disclosed).
 
 > Local or uncertified `.agt` archives can still be tested in Aegyce OS with explicit local administrator confirmation.
 

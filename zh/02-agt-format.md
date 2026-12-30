@@ -65,7 +65,7 @@ version = "1.0"
 display_name = "My Agent"
 summary = "Focused diagnostic and automation agent."
 icon = "assets/icon.svg"
-kind = "domain"                     # 开发者提交固定为domain；general/collaboration仅官方内置
+kind = "domain"                     # 默认即domain
 knowledge = "knowledge/index.toml"
 memory = "memory/schema.toml"
 skills = ["starter"]
@@ -94,7 +94,7 @@ version = "3.12"                    # 受控次版本：3.11 | 3.12（默认）|
 capabilities = ["knowledge.read", "memory.read"]
 ```
 
-- **开发者智能体固定为领域专家（`kind = "domain"`）**：开发者提交至能力市场的智能体必须在归档内`agent.toml`真实声明`kind = "domain"`（平台入库时按包内清单原样解析，绝不静默改写）。`general`（Aesy）与`collaboration`（Aeco）仅保留给官方内置系统智能体，开发者提交、自动化预检或审核阶段发现非`domain`类型将直接拒收。
+- **智能体类型（`kind`）**：开发者提交的智能体为领域专家，在`agent.toml`中保持默认`kind = "domain"`；`general`（Aesy）与`collaboration`（Aeco）为官方内置保留，平台入库按清单原样校验，不自动改写。
 - **严格两位版本号（`X.Y`）**：`version`必须采用两位格式（如`1.0`，可按需附`-prerelease`或`+build`后缀），**直接拒绝三位版本号（如`1.0.0`）且不设兼容回退**。
 - **受控Python次版本与Shebang规则**：Aegyce OS 1.0内置受控Python `3.11`、`3.12`（默认推荐）、`3.13`与`3.14`。包内所有`.py`脚本要么**省略shebang**（由受控解释器以`-I`隔离参数拉起），要么显式声明与`[runtime.python].version`一致的次版本shebang（例如`#!/usr/bin/env python3.12`）；裸写`#!/usr/bin/env python`或`#!/usr/bin/env python3`会在打包和校验阶段被直接拒绝。
 

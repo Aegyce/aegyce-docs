@@ -16,7 +16,7 @@ agt verify my-agent-1.0.agt
 sha256sum my-agent-1.0.agt > my-agent-1.0.agt.sha256
 ```
 
-- `agt init` creates `agent.toml` (defaulting to `kind = "domain"` for domain experts), `rules/AGENT.md`, `skills/starter/SKILL.md`, `knowledge/index.toml`, `memory/schema.toml`, `assets/icon.svg`, `README.md`, and license files. Developer-submitted Marketplace agents must keep `kind = "domain"`; `general` (Aesy) and `collaboration` (Aeco) are reserved exclusively for official built-in system agents.
+- `agt init` creates `agent.toml` (defaulting to `kind = "domain"`), `rules/AGENT.md`, `skills/starter/SKILL.md`, `knowledge/index.toml`, `memory/schema.toml`, `assets/icon.svg`, `README.md`, and license files.
 - `agt pack` validates two-part `X.Y` versioning, explicit Python minor-version shebangs, file permissions, and content guards, compiles `META-INF/descriptor.pb`, and streams a reproducible `.agt` archive in constant RAM.
 - `agt verify` (without `--trust-dir`) validates every entry digest, `descriptor.pb` equivalence, and content guards offline. To test signing locally, optionally run:
 
