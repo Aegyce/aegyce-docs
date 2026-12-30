@@ -10,8 +10,8 @@
 
 | 分支 | 手册名称 | 在线阅读 | 内容范围 |
 | --- | --- | --- | --- |
-| [`user-manual`](https://github.com/Aegyce/aegyce-docs/tree/user-manual) | 使用手册 | [docs.aegyce.com/user-manual/](https://docs.aegyce.com/user-manual/) | 面向Aegyce OS日常使用者，涵盖需求处理流程、全部28条斜杠命令、命令行模式、按影响确认的安全边界与跨机协作。 |
-| [`dev-manual`](https://github.com/Aegyce/aegyce-docs/tree/dev-manual) | 开发手册 | [docs.aegyce.com/dev-manual/](https://docs.aegyce.com/dev-manual/) | 面向智能体开发者与维护者，涵盖零证书`.agt`打包、`.agt`封装格式与内部结构、跨AI工具复用、多仓库工作区同步与开发者中心上架流程。 |
+| [`user-manual`](https://github.com/Aegyce/aegyce-docs/tree/user-manual) | 使用手册 | [docs.aegyce.com/user-manual/](https://docs.aegyce.com/user-manual/) | 学习如何提出需求、连接模型供应商、使用多标签终端、处理审批和跨机协作。 |
+| [`dev-manual`](https://github.com/Aegyce/aegyce-docs/tree/dev-manual) | 开发手册 | [docs.aegyce.com/dev-manual/](https://docs.aegyce.com/dev-manual/) | 打包并验证领域专家，在开发者中心提交GitHub Release链接，申请审核上架。 |
 
 ## 手册分支目录结构
 

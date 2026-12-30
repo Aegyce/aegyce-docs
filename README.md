@@ -10,8 +10,8 @@ All official manuals are maintained in this single repository using a **branch-p
 
 | Branch | Manual | Live Portal | Scope |
 | --- | --- | --- | --- |
-| [`user-manual`](https://github.com/Aegyce/aegyce-docs/tree/user-manual) | User Manual | [docs.aegyce.com/user-manual/](https://docs.aegyce.com/user-manual/) | Everyday Aegyce OS usage: requirement lifecycle, all 28 slash commands, shell mode, impact-based approvals, and cross-host peers. |
-| [`dev-manual`](https://github.com/Aegyce/aegyce-docs/tree/dev-manual) | Developer Manual | [docs.aegyce.com/dev-manual/](https://docs.aegyce.com/dev-manual/) | Agent authoring and publishing: zero-cert `.agt` packaging, `.agt` ZIP64 format, cross-tool reuse, multi-repo workspaces, and Developer Center submission. |
+| [`user-manual`](https://github.com/Aegyce/aegyce-docs/tree/user-manual) | User Manual | [docs.aegyce.com/user-manual/](https://docs.aegyce.com/user-manual/) | Submit requests, connect a model provider, use terminal tabs, review approvals and work with trusted peers. |
+| [`dev-manual`](https://github.com/Aegyce/aegyce-docs/tree/dev-manual) | Developer Manual | [docs.aegyce.com/dev-manual/](https://docs.aegyce.com/dev-manual/) | Build and verify a domain expert package, then submit its GitHub release for review in the Developer Center. |
 
 ## Manual Branch Structure
 
