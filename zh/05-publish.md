@@ -34,7 +34,11 @@ sha256sum my-agent-1.0.agt > my-agent-1.0.agt.sha256
 
 ## 4. 管理员审核、官方签发与上线
 
-管理员核验预检结果、权限声明与内容合规性并批准后，由官方受保护签名环境签发正式签名包并同步发布至[**Aegyce能力市场（`https://marketplace.aegyce.com`）**](https://marketplace.aegyce.com)与`catalog.json`。上架后，用户可通过`agt install <agent_uid>`或Aegyce OS终端的`/agents`自动离线验签安装；对带可信目录身份的已装条目可执行`/agents inspect <agent_uid>`，而`/agents model`仍严格限定为当前登录账号授权视图下的运行时`agent_id`（未授权或歧义目标一律不透出）。
+管理员核验预检结果、权限声明与内容合规性并批准后，官方会在受保护的环境中签发正式签名包并同步发布至[Aegyce智能体市场](https://marketplace.aegyce.com)与`catalog.json`。
+
+向用户提供安装命令时，按`发布者命名空间@包标识`填写，例如`agt install aegyce@app-compat`。要指定版本，在命令末尾加上`-v 1.0`或`--pkg-version 1.0`。
+
+用户也可以通过Aegyce OS终端的`/agents`安装。两种方式都会在本地验签。对已安装且来源能与可信目录对应的智能体，可用`/agents inspect <agent_uid>`查看详情。`/agents model`只显示当前账号有权使用且能唯一定位智能体的运行时`agent_id`。
 
 > 从认证仓库下载的签名包可在本地直接安装，详见[文件安装](https://docs.aegyce.com/dev-manual/interop?lang=zh)。本地调试未认证的包时，Aegyce OS会要求管理员确认。
 

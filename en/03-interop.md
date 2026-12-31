@@ -8,13 +8,15 @@ order: 30
 
 ## Install an agent
 
-Get the command-line tool for Linux x86_64, Linux aarch64 or macOS aarch64 from [agt releases](https://github.com/Aegyce/agt/releases/latest). Check the publisher suffix and source repository, then select the marketplace entry by UID.
+Get the command-line tool for Linux x86_64, Linux aarch64 or macOS aarch64 from [agt releases](https://github.com/Aegyce/agt/releases/latest). Search by `publisher@package-slug` and check the source repository before installing. For example, to install AppCompat from Aegyce, run
 
 ```bash
-agt search
-agt install e217771542f685d3
+agt search aegyce@app-compat
+agt install aegyce@app-compat
 agt list
 ```
+
+By default, agt installs the latest version in the first matching repository by priority. To select version 1.0, run `agt install aegyce@app-compat -v 1.0`. You can also write `--pkg-version 1.0`.
 
 Alternatively, download the signed archive from the certified repository’s release page and copy it to the target machine. For AppCompat, run
 
@@ -41,7 +43,7 @@ agt unpack ./app-compat-1.0.agt --output ./app-compat-bundle
 | Identifier | Meaning & Uniqueness | Commands & Scope |
 | :--- | :--- | :--- |
 | **`agent_uid`** | **Globally unique primary key**: first 16 lowercase hex chars of SHA-256 over the normalized GitHub repository URL (`source_repository` takes precedence when set; e.g., `e217771542f685d3` for Aesy) | Used by `agt search`, `agt install <agent_uid>`, `agt remove <agent_uid>`, and `/agents inspect <agent_uid>` in Aegyce OS for catalog-backed installed entries |
-| **`package_slug`** | Identifier from `agent.toml` and `descriptor.pb`. Each publisher must keep names and slugs unique across repositories. | If publishers share a name, check the publisher and source repository, then install by UID. |
+| **`package_slug`** | Identifier from `agent.toml` and `descriptor.pb`. Each publisher must keep names and slugs unique across repositories. | If several publishers share a slug, specify the publisher even when selecting a version. |
 | **Account-visible runtime `agent_id`** | Runtime agent identifier exposed in Aegyce OS according to the signed-in account's authorization view | `/agents model` remains strictly restricted to agents the current account is authorized to use; unauthorized or ambiguous targets are never disclosed |
 
 Once unpacked, map the contents to your host AI tool:

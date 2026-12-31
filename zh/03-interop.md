@@ -8,13 +8,15 @@ order: 30
 
 ## 安装智能体
 
-可从[agt发布页](https://github.com/Aegyce/agt/releases/latest)获取适用于Linux x86_64、Linux aarch64和macOS aarch64的命令行工具。安装前核对发布者后缀和源码仓库。可用UID直接安装市场中的智能体。
+可从[agt发布页](https://github.com/Aegyce/agt/releases/latest)获取适用于Linux x86_64、Linux aarch64和macOS aarch64的命令行工具。用`发布者@包标识`查找智能体，核对源码仓库后再安装。以Aegyce发布的AppCompat为例
 
 ```bash
-agt search
-agt install e217771542f685d3
+agt search aegyce@app-compat
+agt install aegyce@app-compat
 agt list
 ```
+
+agt默认按优先级查找软件源，安装首个匹配源中的最新版本。要安装1.0版，运行`agt install aegyce@app-compat -v 1.0`。`-v 1.0`也可写作`--pkg-version 1.0`。
 
 也可以从认证仓库的Release页面下载签名包，复制到目标机器后直接安装。以AppCompat为例
 
@@ -41,7 +43,7 @@ agt unpack ./app-compat-1.0.agt --output ./app-compat-bundle
 | 标识 | 含义与唯一性 | 适用命令与边界 |
 | :--- | :--- | :--- |
 | **`agent_uid`** | 市场对归一化GitHub仓库URL（含`source_repository`优先规则）取SHA-256前16位小写hex生成的**全局唯一主键**（如Aesy为`e217771542f685d3`） | 用于`agt search`、`agt install <agent_uid>`、`agt remove <agent_uid>`，以及Aegyce OS终端对带可信目录身份的已装条目执行`/agents inspect <agent_uid>` |
-| **`package_slug`** | 包内`agent.toml`和`descriptor.pb`声明的标识。同一发布者在不同仓库不得重名 | 不同发布者同名时，核对发布者和源码仓库后按UID安装 |
+| **`package_slug`** | 包内`agent.toml`和`descriptor.pb`声明的标识。同一发布者在不同仓库不得重名 | 多个发布者使用相同包标识时，即使指定版本也要写明发布者 |
 | **账号可见的运行时`agent_id`** | Aegyce OS运行时按当前登录账号授权视图呈现的智能体标识 | `/agents model`仍严格仅限当前账号有权使用的条目，未授权或存在歧义的目标一律不透出 |
 
 解包后可按需复用各个模块：

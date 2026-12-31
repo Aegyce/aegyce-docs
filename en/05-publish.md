@@ -34,7 +34,11 @@ The platform verifies public repository ownership against your bound GitHub acco
 
 ## 4. Review, Official Signing & Publication
 
-Once a maintainer reviews your submission and approves it, the protected official signing environment signs the verified package and publishes it live to [**Aegyce Marketplace (`https://marketplace.aegyce.com`)**](https://marketplace.aegyce.com) and `catalog.json`. Users can then install it with automatic offline verification via `agt install <agent_uid>` or `/agents` in Aegyce OS; catalog-backed installed entries can be inspected via `/agents inspect <agent_uid>`, while `/agents model` remains restricted to account-authorized runtime `agent_id` entries (unauthorized or ambiguous targets are never disclosed).
+A maintainer reviews the automated checks, requested permissions and package contents. After approval, Aegyce signs the package in a protected environment and publishes it to [Aegyce Marketplace](https://marketplace.aegyce.com) and `catalog.json`.
+
+Share the install command using your publisher namespace and package slug, as in `agt install aegyce@app-compat`. To select version 1.0, append `-v 1.0` or `--pkg-version 1.0`.
+
+Users can also install through `/agents` on Aegyce OS. Both methods verify signatures locally. Use `/agents inspect <agent_uid>` for installed agents linked to a trusted catalog. The `/agents model` command only shows runtime `agent_id` entries that the current account can access and that identify a single agent.
 
 > A signed download from a certified repository can be [installed from the file](https://docs.aegyce.com/dev-manual/interop?lang=en). Testing uncertified packages in Aegyce OS requires local administrator confirmation.
 
