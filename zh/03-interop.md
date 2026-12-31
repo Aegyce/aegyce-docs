@@ -6,19 +6,34 @@ num: "03"
 order: 30
 ---
 
-因为`.agt`内部由标准ZIP与纯文本TOML、Markdown、Python脚本构成，任何Linux或macOS开发机都可以直接安装、离线验签并解包官方认证智能体：
+## 安装智能体
+
+可从[agt发布页](https://github.com/Aegyce/agt/releases/latest)获取适用于Linux x86_64、Linux aarch64和macOS aarch64的命令行工具。安装前核对发布者后缀和源码仓库。可用UID直接安装市场中的智能体。
 
 ```bash
-# 一键按agent_uid检索、安装与管理市场智能体（自动离线校验SHA-256与官方信任链）
 agt search
 agt install e217771542f685d3
 agt list
-agt remove e217771542f685d3
+```
 
-# 或对已下载的.agt文件手动验签、查看并解包
-agt verify --trust-dir ./trust aesy-1.0.agt
-agt inspect aesy-1.0.agt
-agt unpack aesy-1.0.agt --output ./aesy-bundle
+也可以从认证仓库的Release页面下载签名包，复制到目标机器后直接安装。以AppCompat为例
+
+```bash
+agt verify ./app-compat-1.0.agt --json
+agt install ./app-compat-1.0.agt
+```
+
+安装时会校验包内清单、签名和发布者。改名或跨机复制不会改变身份。离线校验只能使用本机已有的认证与吊销信息。可用`--trust-dir`指定独立可信渠道取得的最新[验签资料](https://github.com/Aegyce/aegyce-marketplace/tree/main/trust)。安装认证包无需`--allow-unsigned`。
+
+`AppCompat @aegyce`是Aegyce签发的原生领域专家，随Aegyce OS内置。通过官方认证的其他发布者显示为“第三方认证”，其余包显示为“未认证”。独立安装时，已登记的来源按源码仓库隔离，例如`agents/github/aegyce/agent-app-compat/1-0/<归档摘要>/`。没有登记仓库时使用来源ID。
+
+## 在其他工具中复用内容
+
+若只需要查看或复用已通过校验的文件，可直接检查并解包。
+
+```bash
+agt inspect ./app-compat-1.0.agt
+agt unpack ./app-compat-1.0.agt --output ./app-compat-bundle
 ```
 
 ## 区分三类智能体标识
@@ -26,7 +41,7 @@ agt unpack aesy-1.0.agt --output ./aesy-bundle
 | 标识 | 含义与唯一性 | 适用命令与边界 |
 | :--- | :--- | :--- |
 | **`agent_uid`** | 市场对归一化GitHub仓库URL（含`source_repository`优先规则）取SHA-256前16位小写hex生成的**全局唯一主键**（如Aesy为`e217771542f685d3`） | 用于`agt search`、`agt install <agent_uid>`、`agt remove <agent_uid>`，以及Aegyce OS终端对带可信目录身份的已装条目执行`/agents inspect <agent_uid>` |
-| **`package_slug`** | `.agt`归档内`agent.toml`/`descriptor.pb`声明的包标识，**非全局唯一**（允许不同GitHub仓库重名或同slug并存） | 搜索与安装遇到同名或同slug歧义时严禁静默任选，须结合`OWNER/REPO`改用`agent_uid`精确定位 |
+| **`package_slug`** | 包内`agent.toml`和`descriptor.pb`声明的标识。同一发布者在不同仓库不得重名 | 不同发布者同名时，核对发布者和源码仓库后按UID安装 |
 | **账号可见的运行时`agent_id`** | Aegyce OS运行时按当前登录账号授权视图呈现的智能体标识 | `/agents model`仍严格仅限当前账号有权使用的条目，未授权或存在歧义的目标一律不透出 |
 
 解包后可按需复用各个模块：

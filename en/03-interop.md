@@ -6,19 +6,34 @@ num: "03"
 order: 30
 ---
 
-Because an `.agt` archive contains standard ZIP entries with plain-text TOML, Markdown, and Python files, any Linux or macOS workstation can install, verify, and unpack certified bundles for reuse in other AI tools:
+## Install an agent
+
+Get the command-line tool for Linux x86_64, Linux aarch64 or macOS aarch64 from [agt releases](https://github.com/Aegyce/agt/releases/latest). Check the publisher suffix and source repository, then select the marketplace entry by UID.
 
 ```bash
-# Search, install, list, and remove certified agents by agent_uid (auto-verifies SHA-256 & trust chain)
 agt search
 agt install e217771542f685d3
 agt list
-agt remove e217771542f685d3
+```
 
-# Or manually verify, inspect, and unpack a downloaded .agt archive
-agt verify --trust-dir ./trust aesy-1.0.agt
-agt inspect aesy-1.0.agt
-agt unpack aesy-1.0.agt --output ./aesy-bundle
+Alternatively, download the signed archive from the certified repository’s release page and copy it to the target machine. For AppCompat, run
+
+```bash
+agt verify ./app-compat-1.0.agt --json
+agt install ./app-compat-1.0.agt
+```
+
+Installation verifies the manifest, signature and publisher. Renaming or copying a file preserves its identity. Offline checks can only reflect the certifications and revocations available locally. Use `--trust-dir` to supply newer [verification files](https://github.com/Aegyce/aegyce-marketplace/tree/main/trust) from a trusted channel. Certified packages do not need `--allow-unsigned`.
+
+`AppCompat @aegyce` is a native domain expert signed by Aegyce and included with Aegyce OS. Other verified and certified publishers get the certified third-party label. All other packages are uncertified. Standalone installs use separate source directories, such as `agents/github/aegyce/agent-app-compat/1-0/<archive-digest>/`. Packages without a registered repository use the source ID.
+
+## Reuse files in other tools
+
+To examine the verified archive and extract its files, run
+
+```bash
+agt inspect ./app-compat-1.0.agt
+agt unpack ./app-compat-1.0.agt --output ./app-compat-bundle
 ```
 
 ## Three Agent Identifiers Explained
@@ -26,7 +41,7 @@ agt unpack aesy-1.0.agt --output ./aesy-bundle
 | Identifier | Meaning & Uniqueness | Commands & Scope |
 | :--- | :--- | :--- |
 | **`agent_uid`** | **Globally unique primary key**: first 16 lowercase hex chars of SHA-256 over the normalized GitHub repository URL (`source_repository` takes precedence when set; e.g., `e217771542f685d3` for Aesy) | Used by `agt search`, `agt install <agent_uid>`, `agt remove <agent_uid>`, and `/agents inspect <agent_uid>` in Aegyce OS for catalog-backed installed entries |
-| **`package_slug`** | Package identifier declared inside `.agt` (`agent.toml` / `descriptor.pb`); **not globally unique**—different GitHub repositories may share the same display name or `package_slug` | When search or install encounters an ambiguous name/slug, `agt` never picks silently; specify `agent_uid` with `OWNER/REPO` instead |
+| **`package_slug`** | Identifier from `agent.toml` and `descriptor.pb`. Each publisher must keep names and slugs unique across repositories. | If publishers share a name, check the publisher and source repository, then install by UID. |
 | **Account-visible runtime `agent_id`** | Runtime agent identifier exposed in Aegyce OS according to the signed-in account's authorization view | `/agents model` remains strictly restricted to agents the current account is authorized to use; unauthorized or ambiguous targets are never disclosed |
 
 Once unpacked, map the contents to your host AI tool:

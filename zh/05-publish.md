@@ -36,11 +36,11 @@ sha256sum my-agent-1.0.agt > my-agent-1.0.agt.sha256
 
 管理员核验预检结果、权限声明与内容合规性并批准后，由官方受保护签名环境签发正式签名包并同步发布至[**Aegyce能力市场（`https://marketplace.aegyce.com`）**](https://marketplace.aegyce.com)与`catalog.json`。上架后，用户可通过`agt install <agent_uid>`或Aegyce OS终端的`/agents`自动离线验签安装；对带可信目录身份的已装条目可执行`/agents inspect <agent_uid>`，而`/agents model`仍严格限定为当前登录账号授权视图下的运行时`agent_id`（未授权或歧义目标一律不透出）。
 
-> 未上架或本地调试阶段的`.agt`包同样可直接导入Aegyce OS测试，系统会明确提示未认证并由本机管理员确认后准入。
+> 从认证仓库下载的签名包可在本地直接安装，详见[文件安装](https://docs.aegyce.com/dev-manual/interop?lang=zh)。本地调试未认证的包时，Aegyce OS会要求管理员确认。
 
 ## 标识规则、版本更新与下架管理
 
-- **区分`agent_uid`、`package_slug`与运行时`agent_id`**：`agent_uid`由归一化GitHub仓库URL的SHA-256前16位小写hex确定生成，是市场、`agt search`/`install`/`remove`与`/agents inspect <agent_uid>`的全局唯一主键；`package_slug`源自`.agt`内`agent.toml`/`descriptor.pb`，允许不同仓库重名或同slug并存（遇歧义时不静默任选）；Aegyce OS内按账号授权呈现的运行时`agent_id`用于本账号可见条目与`/agents model`授权边界。
-- **同仓库更新**：从**同一GitHub开源仓库**提交新版本时，确定性仓库哈希主键`agent_uid`不变，审核通过后自动复用更新原有上架记录（保留排序与历史，此前已下架的记录也可借此恢复上架）。
-- **不同仓库独立上架**：不同GitHub仓库自动对应不同`agent_uid`并独立上架，无需修改包内`package_slug`，完全允许不同智能体展示名或`package_slug`重名，也不限制`.agt`安装包文件名。
+- **发布者**由包内命名空间、签名和认证策略共同确定。原生智能体由Aegyce签发。通过官方认证的非官方智能体标为第三方认证，其他包标为未认证。智能体的职责与来源分开显示。
+- **同名规则**适用于同一发布者的全部仓库，名称和包标识都不能重复。不同发布者可以同名。展示名后的发布者后缀由系统添加。
+- **更新**沿用源码仓库对应的`agent_uid`。同版重新签发时使用独立Release标签，已发布的文件保持原样。用户明确安装后，系统核验来源和签名，切换后续任务使用的内容。运行中的任务继续使用原内容。
 - **随时申请下架**：在开发者中心「我发布的智能体」列表中可随时发起下架申请；管理员确认后，智能体将转为隐藏状态并从公开市场和`catalog.json`移除，同时保留历史记录。

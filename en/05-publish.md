@@ -36,11 +36,11 @@ The platform verifies public repository ownership against your bound GitHub acco
 
 Once a maintainer reviews your submission and approves it, the protected official signing environment signs the verified package and publishes it live to [**Aegyce Marketplace (`https://marketplace.aegyce.com`)**](https://marketplace.aegyce.com) and `catalog.json`. Users can then install it with automatic offline verification via `agt install <agent_uid>` or `/agents` in Aegyce OS; catalog-backed installed entries can be inspected via `/agents inspect <agent_uid>`, while `/agents model` remains restricted to account-authorized runtime `agent_id` entries (unauthorized or ambiguous targets are never disclosed).
 
-> Local or uncertified `.agt` archives can still be tested in Aegyce OS with explicit local administrator confirmation.
+> A signed download from a certified repository can be [installed from the file](https://docs.aegyce.com/dev-manual/interop?lang=en). Testing uncertified packages in Aegyce OS requires local administrator confirmation.
 
 ## Identifiers, Updates & Delisting
 
-- **`agent_uid`, `package_slug`, and runtime `agent_id`**: `agent_uid` (first 16 lowercase hex chars of SHA-256 over the normalized GitHub repo URL) is the globally unique primary key for Marketplace, `agt search`/`install`/`remove`, and `/agents inspect <agent_uid>`; `package_slug` from `agent.toml`/`descriptor.pb` is not globally unique and different repos may share names or slugs (ambiguous matches never pick silently); account-visible runtime `agent_id` governs per-account visibility and `/agents model` authorization in Aegyce OS.
-- **Same-repository updates**: Submitting a new release from the **same GitHub repository** maps to the same deterministic `agent_uid` and automatically reuses/updates the existing listing (restoring previously delisted records).
-- **Independent repositories**: Different GitHub repositories receive distinct `agent_uid` hashes and publish independently without changing `package_slug` — duplicate display names, duplicate `package_slug` values, and custom `.agt` filenames are fully supported.
+- **Publisher identity** comes from the package namespace, signature and trust policy. Aegyce signs its native agents. Certified non-Aegyce agents carry the certified third-party label. Other packages are uncertified. The agent’s role is displayed separately.
+- **Names and slugs** must be unique across each publisher’s repositories. Different publishers can use the same name. The system adds the publisher suffix automatically.
+- **Updates** retain the source repository’s `agent_uid`. Use a distinct release tag for a reissue of the same version and preserve published files. When a user chooses to install the reissue, the system checks the source and signature before switching new tasks to it. Running tasks retain their original content.
 - **Request delist anytime**: Open *My Published Agents* in Developer Center to request delisting at any time. Once approved by an administrator, the agent is hidden from the public marketplace and `catalog.json` while preserving its historical record.
